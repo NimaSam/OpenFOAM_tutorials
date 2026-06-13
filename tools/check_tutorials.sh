@@ -2,6 +2,7 @@
 set -u
 
 root_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+active_version="OpenFOAM-v2512"
 status=0
 
 info() {
@@ -66,42 +67,53 @@ check_case() {
     fi
 }
 
-info "checking canonical OpenFOAM-9 tutorial cases"
+info "checking active $active_version tutorial cases"
 
 check_file README.md
 check_file tutorials.yml
+check_dir legacy
+check_dir Extra_tutorials
+check_dir legacy/OpenFOAM-9
 
-check_case OpenFOAM-9/chapter1/cavityInPipe
-check_case OpenFOAM-9/chapter2/ellipsoidal
-check_case OpenFOAM-9/chapter3/elbow
-check_case OpenFOAM-9/chapter4/multiRegionHeater
-check_case OpenFOAM-9/chapter4/multiRegionHeaterFine
-check_case OpenFOAM-9/chapter5/propeller
-check_case OpenFOAM-9/chapter6/heatedCavity
-check_case OpenFOAM-9/chapter7/spillWay
-check_case OpenFOAM-9/chapter8/coFlowFlame2D
-check_case OpenFOAM-9/chapter9/pitzDaily3D
+check_case "$active_version/chapter1/cavityInPipe"
+check_case "$active_version/chapter2/ellipsoidal"
+check_case "$active_version/chapter3/elbow"
+check_case "$active_version/chapter4/multiRegionHeater"
+check_case "$active_version/chapter4/multiRegionHeaterFine"
+check_case "$active_version/chapter5/propeller"
+check_case "$active_version/chapter6/heatedCavity"
+check_case "$active_version/chapter7/spillWay"
+check_case "$active_version/chapter8/coFlowFlame2D"
+check_case "$active_version/chapter9/pitzDaily3D"
 
-check_dir OpenFOAM-9/chapter6/icoHeatFoam
-check_file OpenFOAM-9/chapter6/icoHeatFoam/Make/files
-check_file OpenFOAM-9/chapter6/icoHeatFoam/Make/options
-check_file OpenFOAM-9/chapter6/icoHeatFoam/icoHeatFoam.C
-check_file OpenFOAM-9/chapter6/icoHeatFoam/createFields.H
+check_dir "$active_version/chapter6/icoHeatFoam"
+check_file "$active_version/chapter6/icoHeatFoam/Make/files"
+check_file "$active_version/chapter6/icoHeatFoam/Make/options"
+check_file "$active_version/chapter6/icoHeatFoam/icoHeatFoam.C"
+check_file "$active_version/chapter6/icoHeatFoam/createFields.H"
 
-check_file OpenFOAM-9/chapter10/Allrun
-check_file OpenFOAM-9/chapter10/Allclean
-check_executable OpenFOAM-9/chapter10/Allrun
-check_executable OpenFOAM-9/chapter10/Allclean
-check_case OpenFOAM-9/chapter10/coarse no
-check_case OpenFOAM-9/chapter10/fine no
+check_file "$active_version/chapter10/Allrun"
+check_file "$active_version/chapter10/Allclean"
+check_executable "$active_version/chapter10/Allrun"
+check_executable "$active_version/chapter10/Allclean"
+check_case "$active_version/chapter10/coarse" no
+check_case "$active_version/chapter10/fine" no
 
-check_dir OpenFOAM-9/chapter11/denseParticleFoam
-check_case OpenFOAM-9/chapter11/denseParticleFoam/cyclone-DPMFoam
-check_case OpenFOAM-9/chapter11/denseParticleFoam/cyclone-MPICCFoam
+check_dir "$active_version/chapter11/denseParticleFoam"
+check_case "$active_version/chapter11/denseParticleFoam/cyclone-DPMFoam"
+check_case "$active_version/chapter11/denseParticleFoam/cyclone-MPICCFoam"
 
-backup_count="$(find "$root_dir" -type f \( -name '*~' -o -name '*.bk' -o -name '*.orig' \) | wc -l)"
-if [ "$backup_count" -gt 0 ]; then
-    warn "found $backup_count editor or backup files; audit before cleanup"
+active_backup_count="$(find "$root_dir/$active_version" -type f \( -name '*~' -o -name '*.bk' -o -name '*.orig' \) | wc -l)"
+legacy_backup_count="$(find "$root_dir/legacy" -type f \( -name '*~' -o -name '*.bk' -o -name '*.orig' \) | wc -l)"
+extra_backup_count="$(find "$root_dir/Extra_tutorials" -type f \( -name '*~' -o -name '*.bk' -o -name '*.orig' \) | wc -l)"
+if [ "$active_backup_count" -gt 0 ]; then
+    warn "found $active_backup_count editor or backup files in $active_version; audit before cleanup"
+fi
+if [ "$legacy_backup_count" -gt 0 ]; then
+    info "found $legacy_backup_count editor or backup files in legacy"
+fi
+if [ "$extra_backup_count" -gt 0 ]; then
+    info "found $extra_backup_count editor or backup files in Extra_tutorials"
 fi
 
 if [ "$status" -eq 0 ]; then

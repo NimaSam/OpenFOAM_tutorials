@@ -10,51 +10,55 @@ urban wind flow, and particle flow.
 
 | Folder | Role | Status |
 | --- | --- | --- |
-| `OpenFOAM-9/` | Main tutorial set aligned with the current book text | Canonical |
-| `OpenFOAM-10/` | Partial migration of selected chapters | In progress |
-| `OpenFOAM-3.0.1/`, `OpenFOAM-4/`, `OpenFOAM-5/`, `OpenFOAM-7/`, `OpenFOAM-8/` | Older case snapshots | Historical |
-| `Extra_tutorials/` | Additional examples outside the main chapter sequence | Supplementary |
-| `Movies/` | Output videos and animations | Reference media |
-| `swak4Foam/` | Supporting swak4Foam material | Optional dependency |
+| `OpenFOAM-v2512/` | Active tutorial set migrated from the OpenFOAM-9 book cases | Active migration |
+| `Extra_tutorials/` | Independent supplementary tutorials with case-specific compatibility | Supplementary |
+| `legacy/` | Previous OpenFOAM release folders, media, and support files | Preserved history |
+| `tools/` | Repository maintenance scripts | Active |
+| `tutorials.yml` | Machine-readable tutorial inventory | Active |
 
-`OpenFOAM-9/` should be treated as the first place to update when the book
-content changes. Older release folders should be changed only when intentionally
-maintaining compatibility.
+`OpenFOAM-v2512/` is the only top-level tutorial version intended for new work.
+It was copied from the OpenFOAM-9 case set and should be migrated chapter by
+chapter before being treated as fully validated for OpenFOAM v2512.
+
+`Extra_tutorials/` is kept outside `legacy/` because these examples are
+independent of the main book version tree. Some supplementary case names include
+their tested OpenFOAM version, and each case should be migrated or documented on
+its own terms.
 
 ## Chapter Index
 
 | Chapter | Case | Main solver or topic | Canonical path |
 | --- | --- | --- | --- |
-| 1 | `cavityInPipe` | `icoFoam` | `OpenFOAM-9/chapter1/cavityInPipe` |
-| 2 | `ellipsoidal` | `interFoam` | `OpenFOAM-9/chapter2/ellipsoidal` |
-| 3 | `elbow` | `buoyantSimpleFoam` | `OpenFOAM-9/chapter3/elbow` |
-| 4 | `multiRegionHeater` | `chtMultiRegionFoam` | `OpenFOAM-9/chapter4/multiRegionHeater` |
-| 4 | `multiRegionHeaterFine` | `chtMultiRegionFoam` | `OpenFOAM-9/chapter4/multiRegionHeaterFine` |
-| 5 | `propeller` | `simpleFoam` with MRF | `OpenFOAM-9/chapter5/propeller` |
-| 6 | `heatedCavity` | Heat-transfer case setup | `OpenFOAM-9/chapter6/heatedCavity` |
-| 6 | `icoHeatFoam` | Custom solver programming | `OpenFOAM-9/chapter6/icoHeatFoam` |
-| 7 | `spillWay` | `interFoam` | `OpenFOAM-9/chapter7/spillWay` |
-| 8 | `coFlowFlame2D` | `reactingFoam` | `OpenFOAM-9/chapter8/coFlowFlame2D` |
-| 9 | `pitzDaily3D` | `XiFoam` | `OpenFOAM-9/chapter9/pitzDaily3D` |
-| 10 | `coarse`, `fine` | Urban wind flow with `simpleFoam` | `OpenFOAM-9/chapter10` |
-| 11 | `denseParticleFoam` | Particle flow in cyclone | `OpenFOAM-9/chapter11/denseParticleFoam` |
+| 1 | `cavityInPipe` | `icoFoam` | `OpenFOAM-v2512/chapter1/cavityInPipe` |
+| 2 | `ellipsoidal` | `interFoam` | `OpenFOAM-v2512/chapter2/ellipsoidal` |
+| 3 | `elbow` | `buoyantSimpleFoam` | `OpenFOAM-v2512/chapter3/elbow` |
+| 4 | `multiRegionHeater` | `chtMultiRegionFoam` | `OpenFOAM-v2512/chapter4/multiRegionHeater` |
+| 4 | `multiRegionHeaterFine` | `chtMultiRegionFoam` | `OpenFOAM-v2512/chapter4/multiRegionHeaterFine` |
+| 5 | `propeller` | `simpleFoam` with MRF | `OpenFOAM-v2512/chapter5/propeller` |
+| 6 | `heatedCavity` | Heat-transfer case setup | `OpenFOAM-v2512/chapter6/heatedCavity` |
+| 6 | `icoHeatFoam` | Custom solver programming | `OpenFOAM-v2512/chapter6/icoHeatFoam` |
+| 7 | `spillWay` | `interFoam` | `OpenFOAM-v2512/chapter7/spillWay` |
+| 8 | `coFlowFlame2D` | `reactingFoam` | `OpenFOAM-v2512/chapter8/coFlowFlame2D` |
+| 9 | `pitzDaily3D` | `XiFoam` | `OpenFOAM-v2512/chapter9/pitzDaily3D` |
+| 10 | `coarse`, `fine` | Urban wind flow with `simpleFoam` | `OpenFOAM-v2512/chapter10` |
+| 11 | `denseParticleFoam` | Particle flow in cyclone | `OpenFOAM-v2512/chapter11/denseParticleFoam` |
 
 The machine-readable version of this index is kept in `tutorials.yml`.
 
 ## Requirements
 
 The recommended learning environment is Ubuntu LTS with OpenFOAM installed from
-the official distribution packages. For the canonical cases, install
-OpenFOAM 9:
+the official distribution packages. The active top-level cases are being
+migrated toward OpenFOAM v2512.
 
 ```bash
 sudo apt-get install git
 ```
 
-Then follow the OpenFOAM 9 installation instructions:
+Follow the OpenFOAM v2512 installation instructions for your platform:
 
 ```text
-https://openfoam.org/download/9-ubuntu/
+https://www.openfoam.com/download/
 ```
 
 Some cases use `swak4Foam` features. Install it only for chapters or variants
@@ -89,7 +93,7 @@ example, chapter 10 has `coarse` and `fine` case folders plus a parent
 
 ## Maintenance Workflow
 
-1. Update the canonical `OpenFOAM-9/` case first.
+1. Update the active `OpenFOAM-v2512/` case first.
 2. Record the change in `tutorials.yml` when the case structure, solver, or
    dependency changes.
 3. Run the structure checker:
@@ -98,8 +102,12 @@ example, chapter 10 has `coarse` and `fine` case folders plus a parent
    tools/check_tutorials.sh
    ```
 
-4. Migrate the change to `OpenFOAM-10/` only after the canonical case is clear.
-5. Treat older OpenFOAM release folders as archived compatibility references.
+4. Keep old release folders under `legacy/` unless intentionally restoring a
+   compatibility version.
+5. Treat `legacy/OpenFOAM-9/` as the source snapshot used to create the v2512
+   migration.
+6. Keep `Extra_tutorials/` independent unless a specific supplementary case is
+   migrated into the active v2512 set.
 
 ## Citation
 
