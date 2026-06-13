@@ -1,0 +1,141 @@
+# Canonical tutorial inventory.
+# Keep OpenFOAM-9 entries aligned with the book first; add migration notes for
+# other OpenFOAM versions only when a case is intentionally maintained there.
+
+canonical_version: OpenFOAM-9
+book: OpenFOAM Training Through Problem Solving
+
+tutorials:
+  - chapter: 1
+    title: Incompressible flow in a channel with a cavity
+    case: cavityInPipe
+    solver: icoFoam
+    canonical_path: OpenFOAM-9/chapter1/cavityInPipe
+    run: ./Allrun
+    clean: ./Allclean
+    dependencies: []
+    openfoam_10_path: OpenFOAM-10/chapter1/cavityInPipe
+
+  - chapter: 2
+    title: Bubble rising in an axisymmetric domain
+    case: ellipsoidal
+    solver: interFoam
+    canonical_path: OpenFOAM-9/chapter2/ellipsoidal
+    run: ./Allrun
+    clean: ./Allclean
+    dependencies:
+      - swak4Foam
+    openfoam_10_path: OpenFOAM-10/chapter2/ellipsoidal
+
+  - chapter: 3
+    title: Heat transfer in a mixing elbow
+    case: elbow
+    solver: buoyantSimpleFoam
+    canonical_path: OpenFOAM-9/chapter3/elbow
+    run: ./Allrun
+    clean: ./Allclean
+    dependencies:
+      - swak4Foam
+    openfoam_10_path: OpenFOAM-10/chapter3/elbow
+
+  - chapter: 4
+    title: Conjugate heat transfer
+    case: multiRegionHeater
+    solver: chtMultiRegionFoam
+    canonical_path: OpenFOAM-9/chapter4/multiRegionHeater
+    run: ./Allrun
+    clean: ./Allclean
+    dependencies: []
+    openfoam_10_path: null
+
+  - chapter: 4
+    title: Conjugate heat transfer, refined variant
+    case: multiRegionHeaterFine
+    solver: chtMultiRegionFoam
+    canonical_path: OpenFOAM-9/chapter4/multiRegionHeaterFine
+    run: ./Allrun
+    clean: ./Allclean
+    dependencies: []
+    openfoam_10_path: null
+
+  - chapter: 5
+    title: Steady flow around a propeller
+    case: propeller
+    solver: simpleFoam
+    canonical_path: OpenFOAM-9/chapter5/propeller
+    run: ./Allrun
+    clean: ./Allclean
+    dependencies: []
+    openfoam_10_path: null
+
+  - chapter: 6
+    title: Heated cavity
+    case: heatedCavity
+    solver: icoHeatFoam
+    canonical_path: OpenFOAM-9/chapter6/heatedCavity
+    run: ./Allrun
+    clean: ./Allclean
+    dependencies: []
+    openfoam_10_path: OpenFOAM-10/chapter6/heatedCavity
+
+  - chapter: 6
+    title: Custom icoFoam plus energy equation solver
+    case: icoHeatFoam
+    solver: custom solver source
+    canonical_path: OpenFOAM-9/chapter6/icoHeatFoam
+    run: wmake
+    clean: null
+    dependencies:
+      - OpenFOAM development environment
+    openfoam_10_path: OpenFOAM-10/chapter6/icoHeatFoam
+
+  - chapter: 7
+    title: Stepped spillway
+    case: spillWay
+    solver: interFoam
+    canonical_path: OpenFOAM-9/chapter7/spillWay
+    run: ./Allrun
+    clean: ./Allclean
+    dependencies:
+      - swak4Foam
+    openfoam_10_path: OpenFOAM-10/chapter7/spillWay
+
+  - chapter: 8
+    title: Gas flow and species transport in non-premixed combustion
+    case: coFlowFlame2D
+    solver: reactingFoam
+    canonical_path: OpenFOAM-9/chapter8/coFlowFlame2D
+    run: ./Allrun
+    clean: ./Allclean
+    dependencies: []
+    openfoam_10_path: null
+
+  - chapter: 9
+    title: Premixed combustion with LES
+    case: pitzDaily3D
+    solver: XiFoam
+    canonical_path: OpenFOAM-9/chapter9/pitzDaily3D
+    run: ./Allrun
+    clean: ./Allclean
+    dependencies: []
+    openfoam_10_path: null
+
+  - chapter: 10
+    title: Wind flow around buildings
+    case: cityBlocks
+    solver: simpleFoam
+    canonical_path: OpenFOAM-9/chapter10
+    run: ./Allrun
+    clean: ./Allclean
+    dependencies: []
+    openfoam_10_path: OpenFOAM-10/chapter10
+
+  - chapter: 11
+    title: Particle flow in a cyclone
+    case: denseParticleFoam
+    solver: denseParticleFoam
+    canonical_path: OpenFOAM-9/chapter11/denseParticleFoam
+    run: child cases
+    clean: child cases
+    dependencies: []
+    openfoam_10_path: null
