@@ -7,17 +7,15 @@ cd ${0%/*} || exit 1    # run from this directory
 cd coarse
 cleanCase
 rm -rf constant/polyMesh
-rm *.msh
+rm -f *.msh
 
 cd ../fine
 cleanCase
 rm -rf 0 constant/polyMesh
-rm *.msh
+rm -f *.msh
 
 cd ../
 rm -rf Mesh*
-
-clear
 
 
 # ----------------------------------------------------------------- end-of-file

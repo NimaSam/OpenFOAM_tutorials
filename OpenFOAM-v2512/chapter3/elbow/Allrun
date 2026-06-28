@@ -8,7 +8,7 @@ application=`getApplication`
 
 runApplication fluent3DMeshToFoam elbow.msh
 runApplication checkMesh
-transformPoints 'scale=(0.0254 0.0254 0.0254)'
+transformPoints -scale '(0.0254 0.0254 0.0254)'
 
 runApplication $application
 

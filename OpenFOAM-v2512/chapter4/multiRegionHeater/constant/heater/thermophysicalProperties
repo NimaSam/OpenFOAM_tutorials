@@ -18,10 +18,10 @@ thermoType
     type            heSolidThermo;
     mixture         pureMixture;
     transport       constIso;
-    thermo          eConst;
+    thermo          hConst;
     equationOfState rhoConst;
     specie          specie;
-    energy          sensibleInternalEnergy;
+    energy          sensibleEnthalpy;
 }
 
 mixture
@@ -40,7 +40,7 @@ mixture
     thermodynamics
     {
         Hf      0;
-        Cv      130;
+        Cp      130;
     }
 
     equationOfState

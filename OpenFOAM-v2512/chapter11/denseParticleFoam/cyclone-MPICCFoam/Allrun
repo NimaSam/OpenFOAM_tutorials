@@ -11,6 +11,6 @@ snappyHexMesh -overwrite
 
 decomposePar
 
-mpirun -np 8 denseParticleFoam -parallel > log 
+mpirun --oversubscribe -np 8 MPPICFoam -parallel > log 
 
 reconstructPar

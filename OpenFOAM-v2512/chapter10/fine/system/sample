@@ -34,7 +34,7 @@ sets
 (
     x_-025
     {
-      type lineFace;
+      type face;
       axis xyz;
       start (-0.25 0.02 -0.3);
       end (-0.25 0.02 0.3);	
@@ -42,7 +42,7 @@ sets
 
     x_-02
     {
-      type lineFace;
+      type face;
       axis xyz;
       start (-0.2 0.02 -0.3);
       end (-0.2 0.02 0.3);
@@ -50,7 +50,7 @@ sets
 
     x_-015
     {
-      type lineFace;
+      type face;
       axis xyz;
       start (-0.15 0.02 -0.3);
       end (-0.15 0.02 0.3);
@@ -58,7 +58,7 @@ sets
 
     x_015
     {
-      type lineFace;
+      type face;
       axis xyz;
       start (0.15 0.02 -0.3);
       end (0.15 0.02 0.3);	
@@ -66,7 +66,7 @@ sets
 
     x_02
     {
-      type lineFace;
+      type face;
       axis xyz;
       start (0.2 0.02 -0.3);
       end (0.2 0.02 0.3);
@@ -74,7 +74,7 @@ sets
 
     x_025
     {
-      type lineFace;
+      type face;
       axis xyz;
       start (0.25 0.02 -0.3);
       end (0.25 0.02 0.3);

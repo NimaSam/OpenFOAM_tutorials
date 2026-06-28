@@ -10,7 +10,6 @@ cp 0/T.org 0/T
 setFields
 # reactingFoam > log.reactingFoam
 decomposePar
-mpirun -np 8 reactingFoam -parallel > log.reactingFoam
+mpirun -np 4 reactingFoam -parallel > log.reactingFoam
 reconstructPar
-
 

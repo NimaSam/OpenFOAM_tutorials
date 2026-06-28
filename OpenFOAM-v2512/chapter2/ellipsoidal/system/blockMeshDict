@@ -20,7 +20,7 @@ y =R*sin (theta/2)    theta = angle!!!!!!!!
 
 R=1 , theta= 5 degree */
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
-convertToMeters 0.012;
+scale          0.012;
  
 vertices
 (

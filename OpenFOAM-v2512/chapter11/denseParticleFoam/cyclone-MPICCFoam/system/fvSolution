@@ -61,7 +61,7 @@ solvers
         relTol          0.1;
     }
 
-    cloud:alpha
+    kinematicCloud:alpha
     {
         solver          GAMG;
         tolerance       1e-06;

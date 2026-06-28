@@ -28,7 +28,7 @@ done
 
 for i in air heater surrondingSolid
 do
-   mapFields ../multiRegionHeater -sourceRegion $i -targetRegion $i -consistent -sourceTime 2000 > log.mapFields.$i
+   mapFields ../multiRegionHeater -sourceRegion $i -targetRegion $i -consistent -sourceTime latestTime > log.mapFields.$i
 done
 #-- Run on single processor
 #runApplication `getApplication`

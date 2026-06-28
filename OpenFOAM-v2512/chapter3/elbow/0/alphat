@@ -15,7 +15,7 @@ FoamFile
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-dimensions      [1 -1 -1 0 0 0 0];
+dimensions      [0 2 -1 0 0 0 0];
 
 internalField   uniform 0;
 
@@ -23,7 +23,7 @@ boundaryField
 {
    wall
     {
-     	type            compressible::alphatJayatillekeWallFunction;
+     	type            alphatJayatillekeWallFunction;
         Prt             0.85;
         value           uniform 0;   
     }

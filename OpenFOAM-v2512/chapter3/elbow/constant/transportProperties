@@ -14,22 +14,21 @@ FoamFile
 }
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
-// For old versions of OpenFOAM (OF<7)
 transportModel Newtonian;
 
 // Laminar viscosity
-nu              nu [0 2 -1 0 0 0 0] 8e-07; // 	0.000798/995.71
+nu              [0 2 -1 0 0 0 0] 8e-07; // 0.000798/995.71
 
 // Thermal expansion coefficient
-beta            beta [0 0 0 -1 0 0 0] 3.0263e-04;
+beta            [0 0 0 -1 0 0 0] 3.0263e-04;
 
 // Reference temperature
-TRef            TRef [0 0 0 1 0 0 0] 300;
+TRef            [0 0 0 1 0 0 0] 300;
 
 // Laminar Prandtl number
-Pr              Pr [0 0 0 0 0 0 0] 7; //cp*mu/k =4178*0.000798/0.58
+Pr              [0 0 0 0 0 0 0] 7; // cp*mu/k = 4178*0.000798/0.58
 
 // Turbulent Prandtl number
-Prt             Prt [0 0 0 0 0 0 0] 0.85; //0.7 <Prt < 0.9
+Prt             [0 0 0 0 0 0 0] 0.85; // 0.7 < Prt < 0.9
 
 // ************************************************************************* //

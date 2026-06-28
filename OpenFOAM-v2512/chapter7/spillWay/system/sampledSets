@@ -41,7 +41,7 @@ upstreamDepthOverCrest
      
     set
     {
-        type    lineUniform;//  Older OpenFoam version use the keyword : uniform 
+        type    uniform;
         axis    y;
         start   ( -0.4 0 -0.005 );
         end     ( -0.4 0.15 -0.005 );

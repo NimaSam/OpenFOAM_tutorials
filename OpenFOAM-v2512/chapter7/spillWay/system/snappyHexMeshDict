@@ -41,8 +41,8 @@ geometry
         
         pointAndNormalDict
         {
-            basePoint     ( 0.25 -0.25 0 );
-            normalVector  ( 1    0.75   0   );
+            point         ( 0.25 -0.25 0 );
+            normal        ( 1    0.75   0   );
         };
     }
     
@@ -275,7 +275,7 @@ addLayersControls
 
     // Angle used to pick up medial axis points
     // Note: changed(corrected) w.r.t 17x! 90 degrees corresponds to 130 in 17x.
-    minMedianAxisAngle 90;
+    minMedialAxisAngle 90;
 
 
     // Create buffer region for new layer terminations
