@@ -31,7 +31,7 @@ tutorials:
   - chapter: 3
     title: Heat transfer in a mixing elbow
     case: elbow
-    solver: buoyantSimpleFoam
+    solver: buoyantBoussinesqSimpleFoam
     canonical_path: OpenFOAM-v2512/chapter3/elbow
     run: ./Allrun
     clean: ./Allclean
