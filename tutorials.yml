@@ -14,7 +14,8 @@ tutorials:
     canonical_path: OpenFOAM-v2512/chapter1/cavityInPipe
     run: ./Allrun
     clean: ./Allclean
-    dependencies: []
+    dependencies:
+      - swak4Foam
     legacy_openfoam_9_path: legacy/OpenFOAM-9/chapter1/cavityInPipe
 
   - chapter: 2
@@ -42,21 +43,23 @@ tutorials:
   - chapter: 4
     title: Conjugate heat transfer
     case: multiRegionHeater
-    solver: chtMultiRegionFoam
+    solver: chtMultiRegionSimpleFoam
     canonical_path: OpenFOAM-v2512/chapter4/multiRegionHeater
     run: ./Allrun
     clean: ./Allclean
-    dependencies: []
+    dependencies:
+      - swak4Foam
     legacy_openfoam_9_path: legacy/OpenFOAM-9/chapter4/multiRegionHeater
 
   - chapter: 4
     title: Conjugate heat transfer, refined variant
     case: multiRegionHeaterFine
-    solver: chtMultiRegionFoam
+    solver: chtMultiRegionSimpleFoam
     canonical_path: OpenFOAM-v2512/chapter4/multiRegionHeaterFine
     run: ./Allrun
     clean: ./Allclean
-    dependencies: []
+    dependencies:
+      - swak4Foam
     legacy_openfoam_9_path: legacy/OpenFOAM-9/chapter4/multiRegionHeaterFine
 
   - chapter: 5

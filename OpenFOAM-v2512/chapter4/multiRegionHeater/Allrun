@@ -10,18 +10,18 @@ runApplication topoSet
 runApplication splitMeshRegions -cellZones -overwrite
 
 # remove fluid fields from solid regions (important for post-processing)
-for i in heater surrondingSolid
+for i in heater surroundingSolid
 do
-   rm -f 0*/$i/{mut,alphat,epsilon,k,p,U,p_rgh}
+   rm -f 0*/$i/mut 0*/$i/alphat 0*/$i/epsilon 0*/$i/k 0*/$i/U 0*/$i/p_rgh
 done
 
 ## remove solid fields from fluid regions (important for post-processing)
 for i in air
 do
-   rm -f 0*/$i/{Ypmma,Ychar}
+   rm -f 0*/$i/epsilon 0*/$i/k
 done
 
-for i in air surrondingSolid heater
+for i in air surroundingSolid heater
 do
    changeDictionary -region $i > log.changeDictionary.$i 2>&1
 done
@@ -55,5 +55,5 @@ echo
 echo "creating files for residual"
 echo
 
-foamLog log.chtMultiRegionFoam
+foamLog log.chtMultiRegionSimpleFoam
 # ----------------------------------------------------------------- end-of-file

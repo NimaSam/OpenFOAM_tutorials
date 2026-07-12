@@ -15,7 +15,7 @@ FoamFile
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-application     chtMultiRegionFoam;
+application     chtMultiRegionSimpleFoam;
 
 startFrom       startTime;
 
@@ -25,7 +25,7 @@ stopAt          endTime;
 
 endTime         2000;
 
-deltaT          1.0;
+deltaT          1;
 
 writeControl    timeStep;
 
@@ -45,6 +45,6 @@ timePrecision   6;
 
 runTimeModifiable true;
 //to use groovyBC, swak4Foam should be installed
-libs ( "libOpenFOAM.so" "libgroovyBC.so" ) ;
+libs ( "libOpenFOAM.so" "libgroovyBC.so" "libgroovyStandardBCs.so") ;
 
 // ************************************************************************* //

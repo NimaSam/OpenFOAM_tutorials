@@ -25,9 +25,9 @@ FoamFile
                 type            zeroGradient;
                 value           uniform 300;
             }
-            heater_to_surrondingSolid
+            heater_to_surroundingSolid
             {
-                type            compressible::turbulentTemperatureCoupledBaffleMixed;
+                type            compressible::turbulentTemperatureRadCoupledMixed;
                 Tnbr            T;
                 kappaMethod     solidThermo;
 		//kappa           solidThermo;
@@ -40,13 +40,13 @@ FoamFile
             maxY
             {
 		//if swak4Foam is installed then use groovyBC, for non-uniform boundary condition
-		type	fixedValue;//groovyBC;//   
+		type	groovyBC;
  		valueExpression "T0+Tamp*cos(Z*pi/Z0)";
 		gradientExpression "0";
 		fractionExpression "1";
 		variables       "T0=300;Tamp=5;Z0=0.04;Z=pos().z;";
 		timelines       ();
-		value           uniform 400;
+		value           uniform 300;
             }
 	   
         }

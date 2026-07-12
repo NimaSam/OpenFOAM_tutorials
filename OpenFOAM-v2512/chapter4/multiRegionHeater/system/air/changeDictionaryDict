@@ -33,7 +33,7 @@ FoamFile
 		value		uniform (0 0 0);
     		}
 
-    		air_to_surrondingSolid
+    		air_to_surroundingSolid
     		{
         		type            fixedValue;
         		value           uniform (0 0 0);
@@ -54,9 +54,9 @@ FoamFile
                 value           uniform 300;
             }
 
-            air_to_surrondingSolid
+            air_to_surroundingSolid
             {
-                type            compressible::turbulentTemperatureCoupledBaffleMixed;
+                type            compressible::turbulentTemperatureRadCoupledMixed;
                 Tnbr            T;
                 kappaMethod     fluidThermo; 
 		//kappa           fluidThermo; // for OpenFOAM-3
@@ -92,7 +92,7 @@ FoamFile
 		value		uniform 1e5;
     	}
 
-    	air_to_surrondingSolid
+    	air_to_surroundingSolid
     	{
         	type            fixedFluxPressure;//buoyantPressure;
 		value		uniform 1e5;

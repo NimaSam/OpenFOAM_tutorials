@@ -32,8 +32,8 @@ its own terms.
 | 1 | `cavityInPipe` | `icoFoam` | `OpenFOAM-v2512/chapter1/cavityInPipe` |
 | 2 | `ellipsoidal` | `interFoam` | `OpenFOAM-v2512/chapter2/ellipsoidal` |
 | 3 | `elbow` | `buoyantBoussinesqSimpleFoam` | `OpenFOAM-v2512/chapter3/elbow` |
-| 4 | `multiRegionHeater` | `chtMultiRegionFoam` | `OpenFOAM-v2512/chapter4/multiRegionHeater` |
-| 4 | `multiRegionHeaterFine` | `chtMultiRegionFoam` | `OpenFOAM-v2512/chapter4/multiRegionHeaterFine` |
+| 4 | `multiRegionHeater` | `chtMultiRegionSimpleFoam` | `OpenFOAM-v2512/chapter4/multiRegionHeater` |
+| 4 | `multiRegionHeaterFine` | `chtMultiRegionSimpleFoam` | `OpenFOAM-v2512/chapter4/multiRegionHeaterFine` |
 | 5 | `propeller` | `simpleFoam` with MRF | `OpenFOAM-v2512/chapter5/propeller` |
 | 6 | `heatedCavity` | Heat-transfer case setup | `OpenFOAM-v2512/chapter6/heatedCavity` |
 | 6 | `icoHeatFoam` | Custom solver programming | `OpenFOAM-v2512/chapter6/icoHeatFoam` |

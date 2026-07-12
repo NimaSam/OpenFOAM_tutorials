@@ -16,11 +16,11 @@ FoamFile
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
 //fluidRegionNames ( air ); //syntax for previous OpenFOAM versions 
-//solidRegionNames ( heater surrondingSolid );
+//solidRegionNames ( heater surroundingSolid );
 
 regions
 (
     fluid       (air)
-    solid       (heater surrondingSolid)
+    solid       (heater surroundingSolid)
 );
 // ************************************************************************* //

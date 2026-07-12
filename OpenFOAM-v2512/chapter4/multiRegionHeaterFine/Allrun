@@ -5,31 +5,32 @@ cd ${0%/*} || exit 1    # run from this directory
 # Source tutorial run functions
 . $WM_PROJECT_DIR/bin/tools/RunFunctions
 
-#getApplication='chtMultiRegionSimpleFoam'
-
 runApplication blockMesh
 runApplication topoSet
 runApplication splitMeshRegions -cellZones -overwrite
 
-for i in air surrondingSolid heater
+for i in air surroundingSolid heater
 do
    changeDictionary -region $i > log.changeDictionary.$i 2>&1
 done
 
 # remove fluid fields from solid regions (important for post-processing)
-for i in heater surrondingSolid
+for i in heater surroundingSolid
 do
-   rm 0/$i/epsilon
-   rm 0/$i/k
-   rm 0/$i/p
-   rm 0/$i/U
-   rm 0/$i/p_rgh
+   rm -f 0/$i/epsilon 0/$i/k 0/$i/U 0/$i/p_rgh
 done
 
-for i in air heater surrondingSolid
+for i in air
+do
+   rm -f 0/$i/epsilon 0/$i/k
+done
+
+for i in air heater surroundingSolid
 do
    mapFields ../multiRegionHeater -sourceRegion $i -targetRegion $i -consistent -sourceTime latestTime > log.mapFields.$i
 done
+
+rm -f 0/air/Qdot
 #-- Run on single processor
 #runApplication `getApplication`
 
@@ -38,7 +39,7 @@ runApplication decomposePar -allRegions
 
 # Run
 #runParallel `getApplication` 2
-mpirun -np 2 chtMultiRegionFoam -parallel > log.chtMultiRegionFoam 
+mpirun -np 2 chtMultiRegionSimpleFoam -parallel > log.chtMultiRegionSimpleFoam
 # Reconstruct
 runApplication reconstructPar -allRegions
 
@@ -51,5 +52,5 @@ echo
 echo "creating files for residual"
 echo
 
-foamLog log.chtMultiRegionFoam
+foamLog log.chtMultiRegionSimpleFoam
 # ----------------------------------------------------------------- end-of-file

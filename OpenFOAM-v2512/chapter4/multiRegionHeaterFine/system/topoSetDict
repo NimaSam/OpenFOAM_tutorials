@@ -63,14 +63,14 @@ actions
         }
     }
 
-    // surronding solid is all the other cells
+    // surrounding solid is all the other cells
     {
-        name    surrondingSolid;
+        name    surroundingSolid;
         type    cellZoneSet;
         action  clear;
     }
     {
-        name    surrondingSolid;
+        name    surroundingSolid;
         type    cellSet;
         action  add;
         source  cellToCell;
@@ -80,7 +80,7 @@ actions
         }
     }
     {
-        name    surrondingSolid;
+        name    surroundingSolid;
         type    cellSet;
         action  add;
         source  cellToCell;
@@ -91,18 +91,18 @@ actions
     }
 
     {
-        name    surrondingSolid;
+        name    surroundingSolid;
         type    cellSet;
         action  invert;
     }
     {
-        name    surrondingSolid;
+        name    surroundingSolid;
         type    cellZoneSet;
         action  new;
         source  setToCellZone;
         sourceInfo
         {
-            set surrondingSolid;
+            set surroundingSolid;
         }
     }
 );

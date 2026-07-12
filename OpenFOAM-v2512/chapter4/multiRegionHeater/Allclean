@@ -9,11 +9,11 @@ rm -rf VTK
 rm -rf constant/cellToRegion constant/polyMesh/sets
 rm -rf 0/air
 rm -rf 0/heater
-rm -rf 0/surrondingSolid
+rm -rf 0/surroundingSolid
 rm -f 0/cellToRegion
 rm -rf constant/air/polyMesh
 rm -rf constant/heater/polyMesh
-rm -rf constant/surronding/polyMesh
+rm -rf constant/surroundingSolid/polyMesh
 rm -rf log* 
 
 # ----------------------------------------------------------------- end-of-file

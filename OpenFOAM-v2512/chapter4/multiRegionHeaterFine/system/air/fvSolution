@@ -1,8 +1,8 @@
 /*--------------------------------*- C++ -*----------------------------------*\
 | =========                 |                                                 |
 | \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
-|  \\    /   O peration     | Version:  3.0.1                                 |
-|   \\  /    A nd           | Web:      www.OpenFOAM.org                      |
+|  \\    /   O peration     | Version:  v2512                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
 |    \\/     M anipulation  |                                                 |
 \*---------------------------------------------------------------------------*/
 FoamFile
@@ -16,15 +16,22 @@ FoamFile
 
 solvers
 {
-    "rho.*"
+    rho
     {
         solver          PCG;
         preconditioner  DIC;
         tolerance       1e-7;
+        relTol          0.1;
+    }
+
+    rhoFinal
+    {
+        $rho;
+        tolerance       1e-7;
         relTol          0;
     }
 
-    "p_rgh.*"
+    p_rgh
     {
         solver           GAMG;
         tolerance        1e-7;
@@ -32,51 +39,50 @@ solvers
 
         smoother         GaussSeidel;
 
-        cacheAgglomeration true;
-        nCellsInCoarsestLevel 10;
-        agglomerator     faceAreaPair;
-        mergeLevels      1;
     }
 
-    "(U|h|k|epsilon|G|Ii).*"
+    p_rghFinal
     {
-        solver           PBiCG;
+        $p_rgh;
+        tolerance        1e-7;
+        relTol           0;
+    }
+
+    "(U|h|k|epsilon|R)"
+    {
+        solver           PBiCGStab;
         preconditioner   DILU;
         tolerance        1e-7;
         relTol           0.1;
     }
 
-    /*G
+    "(U|h|k|epsilon|R)Final"
     {
-        $p_rgh;
-        tolerance       1e-05;
-        relTol          0.1;
-    }*/
+        $U;
+        tolerance        1e-7;
+        relTol           0;
+    }
 }
 
-PIMPLE
+
+SIMPLE
 {
-    momentumPredictor yes;
     nNonOrthogonalCorrectors 0;
-    pRefCell        0;
-    pRefValue       100000;
 }
 
 relaxationFactors
 {
     fields
     {
-        "rho.*"             1.0;
-        "p_rgh.*"           0.7;
+        rho             1;
+        p_rgh           0.7;
     }
     equations
     {
-        "U.*"               0.3;
-        "h.*"               0.7;
-        "(k|epsilon|omega).*" 0.7;
-        "G.*"               0.7;
-        "ILambda.*"     0.7;
-        "Qr.*"              0.7;
+        U               0.3;
+        "(h|e)"         0.3;
+        k               0.3;
+        epsilon         0.3;
     }
 }
 

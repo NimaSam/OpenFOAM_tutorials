@@ -25,9 +25,9 @@ FoamFile
                 type            zeroGradient;
                 value           uniform 300;
             }
-            "surrondingSolid_to_.*"
+            "surroundingSolid_to_.*"
             {
-                type            compressible::turbulentTemperatureCoupledBaffleMixed;
+                type            compressible::turbulentTemperatureRadCoupledMixed;
                 Tnbr            T;
                 //kappa           solidThermo;
 		kappaMethod solidThermo;

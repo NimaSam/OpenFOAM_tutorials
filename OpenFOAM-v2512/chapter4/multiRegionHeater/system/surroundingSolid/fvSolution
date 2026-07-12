@@ -1,8 +1,8 @@
 /*--------------------------------*- C++ -*----------------------------------*\
 | =========                 |                                                 |
 | \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
-|  \\    /   O peration     | Version:  3.0.1                                 |
-|   \\  /    A nd           | Web:      www.OpenFOAM.org                      |
+|  \\    /   O peration     | Version:  v2512                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
 |    \\/     M anipulation  |                                                 |
 \*---------------------------------------------------------------------------*/
 FoamFile
@@ -16,16 +16,23 @@ FoamFile
 
 solvers
 {
-    "e.*"
+    h
     {
         solver           PCG;
         preconditioner   DIC;
         tolerance        1e-06;
         relTol           0.1;
     }
+
+    hFinal
+    {
+        $h;
+        tolerance        1e-06;
+        relTol           0;
+    }
 }
 
-PIMPLE
+SIMPLE
 {
     nNonOrthogonalCorrectors 0;
 }
@@ -34,7 +41,7 @@ relaxationFactors
 {
     equations
     {
-        "e.*"               0.7;
+        h               0.7;
     }
 }
 
