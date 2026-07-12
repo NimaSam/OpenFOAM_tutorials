@@ -16,20 +16,20 @@ FoamFile
 
 dimensions      [0 0 0 1 0 0 0];
 
-internalField   uniform 50;
+internalField   uniform 300;
 
 boundaryField
 {
     movingWall
     {
         type            fixedValue;
-	value		uniform 50;
+	value		uniform 300;
     }
 
     fixedWalls
     {
         type            fixedValue;
-	value		uniform 75;
+	value		uniform 350;
     }
 
     frontAndBack

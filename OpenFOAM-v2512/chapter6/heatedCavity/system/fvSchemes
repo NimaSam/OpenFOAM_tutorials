@@ -1,8 +1,8 @@
 /*--------------------------------*- C++ -*----------------------------------*\
 | =========                 |                                                 |
 | \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
-|  \\    /   O peration     | Version:  2.1.0                                 |
-|   \\  /    A nd           | Web:      www.OpenFOAM.org                      |
+|  \\    /   O peration     | Version:  v2512                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
 |    \\/     M anipulation  |                                                 |
 \*---------------------------------------------------------------------------*/
 FoamFile
@@ -30,14 +30,14 @@ divSchemes
 {
     default         none;
     div(phi,U)      Gauss linear;
-    div(phi,T)      Gauss linear;//add
+    div(phi,T)      Gauss linear;
 }
 
 laplacianSchemes
 {
     default         none;
     laplacian(nu,U) Gauss linear corrected;
-    laplacian(D,T) Gauss linear corrected;//add
+    laplacian(D,T)  Gauss linear corrected;
     laplacian((1|A(U)),p) Gauss linear corrected;
 }
 

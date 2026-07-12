@@ -16,37 +16,29 @@ dimensionedScalar nu
 (
     "nu",
     dimViscosity,
-    transportProperties.lookup("nu")
+    transportProperties
 );
   
-dimensionedScalar a //add
-    (
-        transportProperties.lookup("a")
-    );
+dimensionedScalar a
+(
+    "a",
+    dimViscosity/dimTemperature,
+    transportProperties
+);
 
-dimensionedScalar Tref //add
-    (
-        transportProperties.lookup("Tref")
-    );	
+dimensionedScalar Tref
+(
+    "Tref",
+    dimTemperature,
+    transportProperties
+);
 
-dimensionedScalar D0 //add
-    (
-        transportProperties.lookup("D0")
-    );    
-
-    volScalarField D //add
-    (
-        IOobject
-        (
-            "D",
-            runTime.timeName(),
-            mesh,
-            IOobject::NO_READ,
-            IOobject::AUTO_WRITE
-        ),
-        mesh,
-	D0      
-    );
+dimensionedScalar D0
+(
+    "D0",
+    dimViscosity,
+    transportProperties
+);
 
 Info<< "Reading field p\n" << endl;
 volScalarField p
@@ -62,7 +54,7 @@ volScalarField p
     mesh
 );
 
-Info<< "Reading field p\n" << endl;
+Info<< "Reading field T\n" << endl;
 volScalarField T
 (
     IOobject
@@ -74,6 +66,20 @@ volScalarField T
         IOobject::AUTO_WRITE
     ),
     mesh
+);
+
+Info<< "Calculating field D\n" << endl;
+volScalarField D
+(
+    IOobject
+    (
+        "D",
+        runTime.timeName(),
+        mesh,
+        IOobject::NO_READ,
+        IOobject::AUTO_WRITE
+    ),
+    min(D0 + a*(T - Tref), 2*D0)
 );
 
 Info<< "Reading field U\n" << endl;

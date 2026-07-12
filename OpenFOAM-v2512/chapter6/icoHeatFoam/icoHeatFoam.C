@@ -22,10 +22,12 @@ License
     along with OpenFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
 Application
-    icoFoam
+    icoHeatFoam
 
 Description
-    Transient solver for incompressible, laminar flow of Newtonian fluids.
+    Transient solver for incompressible, laminar flow of Newtonian fluids
+    with a transported temperature field and temperature-dependent thermal
+    diffusivity.
 
 \*---------------------------------------------------------------------------*/
 
@@ -36,7 +38,16 @@ Description
 
 int main(int argc, char *argv[])
 {
-    #include "setRootCase.H"
+    argList::addNote
+    (
+        "Transient incompressible laminar solver with temperature-dependent "
+        "thermal diffusivity."
+    );
+
+    #include "postProcess.H"
+
+    #include "addCheckCaseOptions.H"
+    #include "setRootCaseLists.H"
     #include "createTime.H"
     #include "createMesh.H"
 
@@ -69,31 +80,22 @@ int main(int argc, char *argv[])
             solve(UEqn == -fvc::grad(p));
         }
 
-        D = D0 + a*(T-Tref);//add
-	fvScalarMatrix TEqn //add
-        (
-            fvm::ddt(T)
-          + fvm::div(phi, T)
-          - fvm::laplacian(D, T)
-        );
-
-        TEqn.solve(); //add
-
         // --- PISO loop
         while (piso.correct())
         {
             volScalarField rAU(1.0/UEqn.A());
-
-            volVectorField HbyA("HbyA", U);
-            HbyA = rAU*UEqn.H();
+            volVectorField HbyA(constrainHbyA(rAU*UEqn.H(), U, p));
             surfaceScalarField phiHbyA
             (
                 "phiHbyA",
-                (fvc::interpolate(HbyA) & mesh.Sf())
+                fvc::flux(HbyA)
               + fvc::interpolate(rAU)*fvc::ddtCorr(U, phi)
             );
 
             adjustPhi(phiHbyA, U, p);
+
+            // Update the pressure BCs to ensure flux consistency
+            constrainPressure(p, U, phiHbyA, rAU);
 
             // Non-orthogonal pressure corrector loop
             while (piso.correctNonOrthogonal())
@@ -107,7 +109,7 @@ int main(int argc, char *argv[])
 
                 pEqn.setReference(pRefCell, pRefValue);
 
-                pEqn.solve();
+                pEqn.solve(p.select(piso.finalInnerIter()));
 
                 if (piso.finalNonOrthogonalIter())
                 {
@@ -121,11 +123,25 @@ int main(int argc, char *argv[])
             U.correctBoundaryConditions();
         }
 
+        D = min(D0 + a*(T - Tref), 2*D0);
+        D.correctBoundaryConditions();
+
+        fvScalarMatrix TEqn
+        (
+            fvm::ddt(T)
+          + fvm::div(phi, T)
+          - fvm::laplacian(D, T)
+        );
+
+        TEqn.solve();
+        T.correctBoundaryConditions();
+
+        D = min(D0 + a*(T - Tref), 2*D0);
+        D.correctBoundaryConditions();
+
         runTime.write();
 
-        Info<< "ExecutionTime = " << runTime.elapsedCpuTime() << " s"
-            << "  ClockTime = " << runTime.elapsedClockTime() << " s"
-            << nl << endl;
+        runTime.printExecutionTime(Info);
     }
 
     Info<< "End\n" << endl;
