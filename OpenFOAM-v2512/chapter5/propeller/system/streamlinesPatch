@@ -1,24 +1,38 @@
 /*--------------------------------*- C++ -*----------------------------------*\
   =========                 |
   \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
-   \\    /   O peration     | Website:  https://openfoam.org
-    \\  /    A nd           | Version:  9
+   \\    /   O peration     | Version:  v2512
+    \\  /    A nd           | Website:  www.openfoam.com
      \\/     M anipulation  |
 -------------------------------------------------------------------------------
 Description
-    Writes out files of stream lines with interpolated field data in VTK
-    format, with initial points randomly selected within a patch.
+    Writes streamline files with interpolated field data in VTK format,
+    with initial points randomly selected on the propeller patch.
 
 \*---------------------------------------------------------------------------*/
 
-patch   propeller;
-nPoints 200;
+type            streamLine;
+libs            ("libfieldFunctionObjects.so");
 
-fields  (U);
+executeControl  writeTime;
+writeControl    writeTime;
 
-direction both; // Direction in which to track from the starting points. Can be
-                // "both", "forward" or "backward"
+setFormat       vtk;
+direction       bidirectional;  // forward | backward | bidirectional
 
-#includeEtc "caseDicts/postProcessing/streamlines/streamlinesPatch.cfg"
+lifeTime        10000;
+nSubCycle       5;
+
+cloud           particleTracks;
+
+fields          (U);
+
+seedSampleSet
+{
+    type        patchSeed;
+    axis        xyz;
+    patches     (propeller);
+    maxPoints   200;
+}
 
 // ************************************************************************* //
