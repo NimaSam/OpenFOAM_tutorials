@@ -16,35 +16,17 @@ FoamFile
 
 simulationType  LES;
 
-RAS
-{
-    model           LaunderSharmaKE;
-
-    turbulence      on;
-
-    printCoeffs     on;
-}
-
 LES
 {
-LESModel        kEqn; //dynamicKEqn
+    LESModel        kEqn;
+    delta           cubeRootVol;
+    turbulence      on;
+    printCoeffs     on;
 
-delta           cubeRootVol;//vanDriest;
-
-turbulence      on;
-
-printCoeffs     on;
-
-dynamicKEqnCoeffs
-{
-        filter simple;
-}
-
-cubeRootVolCoeffs
-{
-    deltaCoeff      1;
-}
-
+    cubeRootVolCoeffs
+    {
+        deltaCoeff  1;
+    }
 }
 
 // ************************************************************************* //

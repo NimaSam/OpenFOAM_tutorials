@@ -39,7 +39,7 @@ its own terms.
 | 6 | `icoHeatFoam` | Custom solver programming | `OpenFOAM-v2512/chapter6/icoHeatFoam` |
 | 7 | `spillWay` | `interFoam` | `OpenFOAM-v2512/chapter7/spillWay` |
 | 8 | `coFlowFlame2D` | `reactingFoam`; v2512 startup checked | `OpenFOAM-v2512/chapter8/coFlowFlame2D` |
-| 9 | `pitzDaily3D` | `XiFoam` | `OpenFOAM-v2512/chapter9/pitzDaily3D` |
+| 9 | `pitzDaily3D` | `XiFoam`; v2512 startup checked | `OpenFOAM-v2512/chapter9/pitzDaily3D` |
 | 10 | `coarse`, `fine` | Urban wind flow with `simpleFoam` | `OpenFOAM-v2512/chapter10` |
 | 11 | `denseParticleFoam` | Particle flow in cyclone | `OpenFOAM-v2512/chapter11/denseParticleFoam` |
 

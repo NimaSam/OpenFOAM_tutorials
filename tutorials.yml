@@ -133,6 +133,18 @@ tutorials:
     run: ./Allrun
     clean: ./Allclean
     dependencies: []
+    validation:
+      openfoam_version: 2512
+      date: 2026-08-13
+      level: preprocessing-and-short-run
+      checks:
+        - blockMesh
+        - checkMesh -allGeometry -allTopology
+        - XiFoam serial startup
+        - XiFoam 4-process parallel startup
+        - reconstructPar
+        - postProcess -func vorticity
+        - XiFoam -postProcess -func yPlus
     legacy_openfoam_9_path: legacy/OpenFOAM-9/chapter9/pitzDaily3D
 
   - chapter: 10

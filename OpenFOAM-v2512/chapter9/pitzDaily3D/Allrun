@@ -1,14 +1,13 @@
 #!/bin/sh
+cd "${0%/*}" || exit 1
 
 # Source tutorial run functions
-. $WM_PROJECT_DIR/bin/tools/RunFunctions
+. "${WM_PROJECT_DIR:?}/bin/tools/RunFunctions"
 
-
-
-blockMesh
-#XiFoam > log.XiFoam
-decomposePar
-mpirun -np 4 XiFoam -parallel > log.XiFoam
-reconstructPar
-postProcess -func vorticity
-XiFoam -postProcess -func yPlus
+runApplication blockMesh
+runApplication checkMesh
+runApplication decomposePar
+runParallel XiFoam
+runApplication reconstructPar
+runApplication postProcess -func vorticity
+XiFoam -postProcess -func yPlus > log.yPlus 2>&1
