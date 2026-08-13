@@ -1,15 +1,13 @@
 #!/bin/sh
+cd "${0%/*}" || exit 1
 
 # Source tutorial run functions
-. $WM_PROJECT_DIR/bin/tools/RunFunctions
+. "${WM_PROJECT_DIR:?}/bin/tools/RunFunctions"
 
-
-
-blockMesh
+runApplication blockMesh
+runApplication checkMesh
 cp 0/T.org 0/T
-setFields
-# reactingFoam > log.reactingFoam
-decomposePar
-mpirun -np 4 reactingFoam -parallel > log.reactingFoam
-reconstructPar
-
+runApplication setFields
+runApplication decomposePar
+runParallel reactingFoam
+runApplication reconstructPar
