@@ -22,7 +22,7 @@ interpolationScheme cellPointFace;
 
 fields
 (
- magU
+ mag(U)
 );
 
 sets
