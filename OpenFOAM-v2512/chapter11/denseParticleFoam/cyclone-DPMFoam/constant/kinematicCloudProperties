@@ -11,19 +11,9 @@ FoamFile
     format      ascii;
     class       dictionary;
     location    "constant";
-    object      particleProperties;
+    object      kinematicCloudProperties;
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
-type        collidingCloud;
-/*
-3
-(
-MPPICCloud
-cloud
-collidingCloud
-)
-*/
-
 solution
 {
     active          true;

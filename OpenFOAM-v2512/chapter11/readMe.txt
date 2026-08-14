@@ -1,15 +1,9 @@
-The DPMFoam solver has solver has been replaced by the more general
-denseParticleFoam solver, which supports incompressible flow, including the
-effect of the volume fraction of particles on the continuous phase, coupled to
-multiple run-time-selectable lagrangian clouds.
+OpenFOAM v2512 chapter 11 contains two cyclone variants:
 
-To run with a single cloud rename the constant/*CloudProperties file to
-constant/cloudProperties.
+- cyclone-MPICCFoam uses MPPICFoam and the MP-PIC particle-stress model.
+- cyclone-DPMFoam uses DPMFoam and explicit pair-collision models.
 
-To run with a multiple clouds create a constant/clouds file with a list of the
-names of clouds in it. Each cloud then has a corresponding
-constant/<cloudName>Properties file.
-
-In addition, cloud properties files also now require a "type" entry to specify
-the type of cloud model used (e.g., thermoCloud, reactingMultiphaseCloud,
-collidingCloud, etc ...)
+Both solvers read constant/kinematicCloudProperties.  Older OpenFOAM lines may
+instead combine these approaches in denseParticleFoam and select the cloud type
+inside a differently named cloud-properties dictionary.  That legacy layout is
+not the active workflow for these v2512-facing cases.

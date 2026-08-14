@@ -159,10 +159,10 @@ tutorials:
 
   - chapter: 11
     title: Particle flow in a cyclone
-    case: denseParticleFoam
-    solver: denseParticleFoam
+    case: cyclone-MPICCFoam and cyclone-DPMFoam
+    solver: MPPICFoam and DPMFoam
     canonical_path: OpenFOAM-v2512/chapter11/denseParticleFoam
-    run: child cases
-    clean: child cases
+    run: run ./Allrun in either child case
+    clean: run ./Allclean in either child case
     dependencies: []
     legacy_openfoam_9_path: legacy/OpenFOAM-9/chapter11/denseParticleFoam
