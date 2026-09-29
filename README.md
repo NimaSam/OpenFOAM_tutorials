@@ -29,7 +29,7 @@ its own terms.
 
 | Chapter | Case | Main solver or topic | Canonical path |
 | --- | --- | --- | --- |
-| 1 | `cavityInPipe` | `icoFoam` | `OpenFOAM-v2512/chapter1/cavityInPipe` |
+| 1 | `cavityInChannel` | `icoFoam` | `OpenFOAM-v2512/chapter1/cavityInChannel` |
 | 2 | `ellipsoidal` | `interFoam` | `OpenFOAM-v2512/chapter2/ellipsoidal` |
 | 3 | `elbow` | `buoyantBoussinesqSimpleFoam` | `OpenFOAM-v2512/chapter3/elbow` |
 | 4 | `multiRegionHeater` | `chtMultiRegionSimpleFoam` | `OpenFOAM-v2512/chapter4/multiRegionHeater` |

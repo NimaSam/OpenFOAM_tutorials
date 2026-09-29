@@ -52,7 +52,7 @@ functions
 {
     residuals
     {
-        type            residuals;
+        type            solverInfo;
         libs            (utilityFunctionObjects);
         fields          (p U);
         writeControl    timeStep;

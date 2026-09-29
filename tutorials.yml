@@ -9,13 +9,12 @@ book: OpenFOAM Training Through Problem Solving
 tutorials:
   - chapter: 1
     title: Incompressible flow in a channel with a cavity
-    case: cavityInPipe
+    case: cavityInChannel
     solver: icoFoam
-    canonical_path: OpenFOAM-v2512/chapter1/cavityInPipe
+    canonical_path: OpenFOAM-v2512/chapter1/cavityInChannel
     run: ./Allrun
     clean: ./Allclean
-    dependencies:
-      - swak4Foam
+    dependencies: []
     legacy_openfoam_9_path: legacy/OpenFOAM-9/chapter1/cavityInPipe
 
   - chapter: 2

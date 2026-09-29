@@ -75,7 +75,7 @@ check_dir legacy
 check_dir Extra_tutorials
 check_dir legacy/OpenFOAM-9
 
-check_case "$active_version/chapter1/cavityInPipe"
+check_case "$active_version/chapter1/cavityInChannel"
 check_case "$active_version/chapter2/ellipsoidal"
 check_case "$active_version/chapter3/elbow"
 check_case "$active_version/chapter4/multiRegionHeater"
