@@ -56,19 +56,7 @@ boundaryField
         emissivity      uniform 1;
         value           uniform 0;
     }
-    front-1
-    {
-        type            wedge;
-    }
-    front-2
-    {
-        type            wedge;
-    }
-    back-1
-    {
-        type            wedge;
-    }
-    back-2
+    "(front-1|front-2|back-1|back-2)"
     {
         type            wedge;
     }

@@ -48,11 +48,7 @@ boundaryField
         E               9.8;
         value       uniform 30000;
     }
-    "(front-1|front-2)"
-    {
-        type            wedge;
-    }
-    "(back-1|back-2)"
+    "(front-1|front-2|back-1|back-2)"
     {
         type            wedge;
     }

@@ -44,11 +44,7 @@ boundaryField
         type            fixedValue;
         value           uniform 300;
     }
-    "(front-1|front-2)"
-    {
-        type            wedge;
-    }
-    "(back-1|back-2)"
+    "(front-1|front-2|back-1|back-2)"
     {
         type            wedge;
     }

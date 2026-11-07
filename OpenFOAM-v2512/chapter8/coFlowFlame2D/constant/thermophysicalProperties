@@ -29,6 +29,5 @@ chemistryReader foamChemistryReader;
 foamChemistryFile "$FOAM_CASE/chemkin/reactions";
 foamChemistryThermoFile "$FOAM_CASE/chemkin/thermo.foamChemistry";
 
-defaultSpecie N2;
 inertSpecie N2;
 // ************************************************************************* //
