@@ -14,6 +14,20 @@ FoamFile
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
+    boundary
+    {
+        minZ
+        {
+            type patch;
+            inGroups ();
+        }
+        maxZ
+        {
+            type patch;
+            inGroups ();
+        }
+    }
+
     U
     {
         internalField   uniform (0 0 0);

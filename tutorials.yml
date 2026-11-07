@@ -24,8 +24,7 @@ tutorials:
     canonical_path: OpenFOAM-v2512/chapter2/ellipsoidal
     run: ./Allrun
     clean: ./Allclean
-    dependencies:
-      - swak4Foam
+    dependencies: []
     legacy_openfoam_9_path: legacy/OpenFOAM-9/chapter2/ellipsoidal
 
   - chapter: 3
@@ -38,6 +37,7 @@ tutorials:
     dependencies:
       - swak4Foam
     legacy_openfoam_9_path: legacy/OpenFOAM-9/chapter3/elbow
+    notes: "Inlet turbulence intensity is 5%; mixing lengths use 0.07 times the inlet diameters in metres (hot: 0.001778 m; cold: 0.007112 m)."
 
   - chapter: 4
     title: Conjugate heat transfer
@@ -47,8 +47,9 @@ tutorials:
     run: ./Allrun
     clean: ./Allclean
     dependencies:
-      - swak4Foam
+      - OpenFOAM development environment (runtime compilation of codedFixedValue)
     legacy_openfoam_9_path: legacy/OpenFOAM-9/chapter4/multiRegionHeater
+    notes: "Allrun checks all region meshes after splitting; the heater uses native codedFixedValue."
 
   - chapter: 4
     title: Conjugate heat transfer, refined variant
@@ -58,8 +59,9 @@ tutorials:
     run: ./Allrun
     clean: ./Allclean
     dependencies:
-      - swak4Foam
+      - OpenFOAM development environment (runtime compilation of codedFixedValue)
     legacy_openfoam_9_path: legacy/OpenFOAM-9/chapter4/multiRegionHeaterFine
+    notes: "Allrun checks all region meshes after splitting; the heater uses native codedFixedValue. Parallel execution uses two subdomains with simple decomposition along z."
 
   - chapter: 5
     title: Steady flow around a propeller
@@ -70,6 +72,7 @@ tutorials:
     clean: ./Allclean
     dependencies: []
     legacy_openfoam_9_path: legacy/OpenFOAM-9/chapter5/propeller
+    notes: "Domain extends 5D upstream and 10D downstream of z=0, with transverse dimensions 5D by 5D. Background mesh uses 20 by 20 by 60 cubic cells; Allrun resets generated potential/flux fields and checks the final mesh. The streamlinesPatch function samples U and p."
 
   - chapter: 6
     title: Heated cavity
@@ -99,9 +102,9 @@ tutorials:
     canonical_path: OpenFOAM-v2512/chapter7/spillWay
     run: ./Allrun
     clean: ./Allclean
-    dependencies:
-      - swak4Foam
+    dependencies: []
     legacy_openfoam_9_path: legacy/OpenFOAM-9/chapter7/spillWay
+    notes: "Allclean and Allrun provide a fresh-start workflow. Native surfaceFieldValue and interfaceHeight monitor discharge and water level; system/sampleHead samples the upstream and downstream profiles. Optional system/sampledSets.swak requires swak4Foam."
 
   - chapter: 8
     title: Gas flow and species transport in non-premixed combustion

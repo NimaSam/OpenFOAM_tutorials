@@ -10,7 +10,7 @@ FoamFile
     version     2.0;
     format      ascii;
     class       volScalarField;
-    object      alpha;
+    object      alpha.water;
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
@@ -20,8 +20,8 @@ internalField   uniform 1;
 
 boundaryField
 {
-    
-    front    
+
+    front
     {
         type            wedge;
     }
@@ -32,8 +32,8 @@ boundaryField
     }
 
     fixedWall
-    { 
-	type		zeroGradient;  
+    {
+	type		zeroGradient;
     }
     bottom
     {
@@ -41,13 +41,15 @@ boundaryField
     }
     top
     {
-	type		zeroGradient;	  
+	type		inletOutlet;
+        inletValue      uniform 1;
+        value           uniform 1;
     }
-   axis            
+   axis
     {
 	type		empty;
     }
-    	
+
 }
 
 

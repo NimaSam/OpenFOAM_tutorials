@@ -30,8 +30,7 @@ boundaryField
     }
     fixedWall
     {
-//        type            zeroGradient;
-	type            fixedFluxPressure; //buoyantPressure;
+        type            fixedFluxPressure;
         value           uniform 0;
     }
     bottom

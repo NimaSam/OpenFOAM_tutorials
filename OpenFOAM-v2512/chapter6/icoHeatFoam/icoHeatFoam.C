@@ -123,9 +123,6 @@ int main(int argc, char *argv[])
             U.correctBoundaryConditions();
         }
 
-        D = min(D0 + a*(T - Tref), 2*D0);
-        D.correctBoundaryConditions();
-
         fvScalarMatrix TEqn
         (
             fvm::ddt(T)

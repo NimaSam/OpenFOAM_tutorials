@@ -1,0 +1,38 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    object sampleHead;
+}
+
+functions
+{
+    headProfiles
+    {
+        type sets;
+        libs (sampling);
+        interpolationScheme cellPoint;
+        setFormat raw;
+        fields (U alpha.water);
+        sets
+        (
+            upstream
+            {
+                type uniform;
+                axis y;
+                start (-0.4 -0.797 -0.005);
+                end (-0.4 0.3 -0.005);
+                nPoints 1001;
+            }
+            downstream
+            {
+                type uniform;
+                axis y;
+                start (0.95 -0.797 -0.005);
+                end (0.95 -0.697 -0.005);
+                nPoints 1001;
+            }
+        );
+    }
+}

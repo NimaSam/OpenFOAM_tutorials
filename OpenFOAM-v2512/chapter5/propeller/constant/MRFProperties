@@ -20,7 +20,7 @@ MRF1
     cellZone    innerCylinder;
     active      yes;
 
-    // Fixed patches (by default they 'move' with the MRF zone)
+    // Stationary patches excluded from rotating-wall correction
     nonRotatingPatches ();
 
     origin    (0 0 0);

@@ -20,22 +20,7 @@ internalField   uniform 0;
 
 boundaryField
 {
-    inlet
-    {
-        type            zeroGradient;
-    }
-
-    outlet
-    {
-        type            zeroGradient;
-    }
-
-    walls
-    {
-        type            zeroGradient;
-    }
-    
-    spillway
+    "(inlet|outlet|walls|spillway)"
     {
         type            zeroGradient;
     }

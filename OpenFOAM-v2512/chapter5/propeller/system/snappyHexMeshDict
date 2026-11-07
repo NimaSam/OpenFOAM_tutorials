@@ -169,7 +169,6 @@ castellatedMeshControls
     {
         level (4 4);
 	
-	cellSet		innerCylinder;
         faceZone	innerCylinder;
 	cellZone	innerCylinder;
 	cellZoneInside	inside;//outside; 
@@ -219,7 +218,7 @@ castellatedMeshControls
     // section reachable from the locationInMesh is kept.
     // NOTE: This point should never be on a face, always inside a cell, even
     // after refinement.
-    locationInMesh (0 31 0);
+    locationInMesh (1.23 31.23 0.73);
 
 
     // Whether any faceZones (as specified in the refinementSurfaces)

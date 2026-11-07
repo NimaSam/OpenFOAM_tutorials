@@ -13,29 +13,29 @@ FoamFile
     object      blockMeshDict;
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
-/*AxiSymmetric mesh!
-   
-x =R*cos (theta/2)
-y =R*sin (theta/2)    theta = angle!!!!!!!!
+/* Five-degree axisymmetric wedge centered on the x-z plane:
 
-R=1 , theta= 5 degree */
+   x = R*cos(theta/2)
+   y = +/-R*sin(theta/2)
+
+   R = 1, theta = 5 degrees
+*/
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 scale          0.012;
  
 vertices
 (
-(0 0 0)  //0
-(0.999 0.04362 0) //1
-(0.999 0.04362 5) //2
-(0 0 5) //3
-(0.999 -0.04362 0) //4  
-(0.999 -0.04362 5) //5
+    (0 0 0)              // 0: lower axis
+    (0.999 0.04362 0)    // 1: lower front outer
+    (0.999 0.04362 5)    // 2: upper front outer
+    (0 0 5)              // 3: upper axis
+    (0.999 -0.04362 0)   // 4: lower back outer
+    (0.999 -0.04362 5)   // 5: upper back outer
 );
  
 blocks
 (
-
-hex (0 4 1 0 3 5 2 3) (40 1 200) simpleGrading (1 1 1)
+    hex (0 4 1 0 3 5 2 3) (40 1 200) simpleGrading (1 1 1)
 );
  
 edges
@@ -104,4 +104,3 @@ mergePatchPairs
 );
 
  
-

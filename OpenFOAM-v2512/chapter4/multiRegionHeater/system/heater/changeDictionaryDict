@@ -39,14 +39,17 @@ FoamFile
 
             maxY
             {
-		//if swak4Foam is installed then use groovyBC, for non-uniform boundary condition
-		type	groovyBC; //fixedValue
- 		valueExpression "T0+Tamp*cos(Z*pi/Z0)";
-		gradientExpression "0";
-		fractionExpression "1";
-		variables       "T0=300;Tamp=5;Z0=0.04;Z=pos().z;";
-		timelines       ();
-		value           uniform 300;
+                type codedFixedValue;
+                value uniform 300;
+                name heaterTemperature;
+                code
+                #{
+                    const scalarField z(patch().Cf().component(vector::Z));
+                    operator==
+                    (
+                        300.0 + 5.0*cos(constant::mathematical::pi*z/0.04)
+                    );
+                #};
 		
             }
 	   

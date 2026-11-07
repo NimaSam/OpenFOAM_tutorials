@@ -7,8 +7,8 @@ cd ${0%/*} || exit 1    # run from this directory
 application=`getApplication`
 
 runApplication fluent3DMeshToFoam elbow.msh
+runApplication transformPoints -scale '(0.0254 0.0254 0.0254)'
 runApplication checkMesh
-transformPoints -scale '(0.0254 0.0254 0.0254)'
 
 runApplication $application
 

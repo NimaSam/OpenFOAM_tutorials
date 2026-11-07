@@ -89,6 +89,8 @@ functions
 
         type coded;
         name bubbleZ_coded;
+        writeControl timeStep;
+        writeInterval 1;
 
         codeWrite
         #{
@@ -108,10 +110,19 @@ functions
             	}  
             }
             
-            // Write time and volume on terminal
-            Info << "time= " << mesh().time().timeName() << " bubbleCenter= " << (volZ/vol) << endl;
-            
-            //TODO: you can also write it in a separate file!
+            reduce(vol, sumOp<scalar>());
+            reduce(volZ, sumOp<scalar>());
+
+            if (vol > VSMALL)
+            {
+                Info << "time= " << mesh().time().timeName()
+                     << " bubbleCenter= " << (volZ/vol) << endl;
+            }
+            else
+            {
+                Info << "No bubble cells at time "
+                     << mesh().time().timeName() << endl;
+            }
         #};
     }
 

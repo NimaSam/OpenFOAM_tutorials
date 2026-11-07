@@ -44,7 +44,6 @@ timeFormat      general;
 timePrecision   6;
 
 runTimeModifiable true;
-//to use groovyBC, swak4Foam should be installed
-libs ( "libOpenFOAM.so" "libgroovyBC.so" "libgroovyStandardBCs.so") ;
+// The native codedFixedValue heater condition is compiled at run time.
 
 // ************************************************************************* //

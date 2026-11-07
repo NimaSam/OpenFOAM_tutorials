@@ -25,7 +25,7 @@ nSubCycle       5;
 
 cloud           particleTracks;
 
-fields          (U);
+fields          (U p);
 
 seedSampleSet
 {

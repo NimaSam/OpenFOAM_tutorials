@@ -38,17 +38,14 @@ boundaryField
     velocity-inlet-6
     {
       type            turbulentMixingLengthDissipationRateInlet;
-      mixingLength    0.017;       
-				  // mixingLength is related to geometry size, it shows the size of the largest eddy
-				  // so it can't be larger than geometry size, and its a perentage of domain size
-				  // for a flow in pipe, it is around 0.07*dh 
-      value           uniform 0.0001; //place holder                   
+      mixingLength    0.001778; // 0.07 * 0.0254 m
+      value           uniform 0.0001; // Initial placeholder
     }
 
     velocity-inlet-5
     {
        type            turbulentMixingLengthDissipationRateInlet;
-       mixingLength    0.071;       
+       mixingLength    0.007112; // 0.07 * 0.1016 m
        value           uniform 0.0001;
     }
 }

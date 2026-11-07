@@ -13,7 +13,10 @@ createPatch -overwrite
 transformPoints -scale '(0.05 0.05 0.05)'
 cp 0/U.org 0/U
 cp 0/p.org 0/p
+# Discard generated fields that may belong to a previous mesh.
+rm -f 0/Phi 0/phi
 renumberMesh -overwrite
+checkMesh > log.checkMesh 2>&1
 potentialFoam -writep -writePhi
 runApplication $application
 

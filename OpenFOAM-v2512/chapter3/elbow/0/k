@@ -46,7 +46,7 @@ boundaryField
     {
      type            turbulentIntensityKineticEnergyInlet;
      intensity       0.05;       // 5% turbulent intensity
-     value           uniform 0.0012;
+     value           uniform 0.0006;
     }
 }
 

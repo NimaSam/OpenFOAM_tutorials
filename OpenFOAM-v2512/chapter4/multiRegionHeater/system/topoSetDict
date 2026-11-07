@@ -66,13 +66,8 @@ actions
     // surrounding solid is all the other cells
     {
         name    surroundingSolid;
-        type    cellZoneSet;
-        action  clear;
-    }
-    {
-        name    surroundingSolid;
         type    cellSet;
-        action  add;
+        action  new;
         source  cellToCell;
         sourceInfo
         {

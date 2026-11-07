@@ -30,7 +30,7 @@ boundaryField
     }
     pressure-outlet-7
     {
-       type            inletOutlet;//fluxCorrectedVelocity; //
+       type            inletOutlet;
        value           uniform 300;
        inletValue      uniform 300;
     }

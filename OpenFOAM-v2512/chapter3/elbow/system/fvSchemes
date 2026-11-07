@@ -30,14 +30,11 @@ divSchemes
     default         none;
 
     div(phi,U)      bounded Gauss upwind;
-    div(phi,e)      bounded Gauss upwind;
     div(phi,T)      bounded Gauss upwind;
 
     div(phi,k)      bounded Gauss upwind;
     div(phi,epsilon) bounded Gauss upwind;
 
-    div(phi,Ekp)    bounded Gauss linear;
-    div(((rho*nuEff)*dev2(T(grad(U))))) Gauss linear;
     div((nuEff*dev2(T(grad(U))))) Gauss linear;
 }
 

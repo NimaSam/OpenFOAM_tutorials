@@ -8,6 +8,7 @@ cd ${0%/*} || exit 1    # run from this directory
 runApplication blockMesh
 runApplication topoSet
 runApplication splitMeshRegions -cellZones -overwrite
+runApplication checkMesh -allRegions
 
 # remove fluid fields from solid regions (important for post-processing)
 for i in heater surroundingSolid
