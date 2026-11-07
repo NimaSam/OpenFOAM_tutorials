@@ -1,1 +1,19 @@
 *~
+
+# Regenerable output from the active tutorial cases.
+/OpenFOAM-v2512/**/log
+/OpenFOAM-v2512/**/log.*
+/OpenFOAM-v2512/**/*.log
+/OpenFOAM-v2512/**/logs/
+/OpenFOAM-v2512/**/0.[0-9]*/
+/OpenFOAM-v2512/**/[1-9]*/
+/OpenFOAM-v2512/**/processor[0-9]*/
+/OpenFOAM-v2512/**/processors[0-9]*/
+/OpenFOAM-v2512/**/constant/polyMesh/
+/OpenFOAM-v2512/**/constant/*/polyMesh/
+/OpenFOAM-v2512/**/dynamicCode/
+/OpenFOAM-v2512/**/postProcessing/
+/OpenFOAM-v2512/**/VTK/
+/OpenFOAM-v2512/**/*.foam
+/OpenFOAM-v2512/**/Make/linux*/
+/OpenFOAM-v2512/**/*.swp

@@ -93,6 +93,14 @@ example, chapter 10 has `coarse` and `fine` case folders plus a parent
 
 ## Maintenance Workflow
 
+Keep the active cases as reproducible inputs: initial fields, dictionaries,
+geometry or imported meshes, solver sources, and run/clean scripts. Do not
+commit generated time directories, processor directories, `constant/polyMesh`,
+runtime-compiled `dynamicCode`, post-processing output, or logs. The active
+cases generate or import their computational meshes through their run scripts.
+Initial templates such as `0.org` and `0/alpha.water.org` are required inputs
+and must be retained. Run `./Allclean` from the case before a fresh run.
+
 1. Update the active `OpenFOAM-v2512/` case first.
 2. Record the change in `tutorials.yml` when the case structure, solver, or
    dependency changes.
