@@ -1,0 +1,15 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      boundaryRadiationProperties;
+}
+
+"(fuel|air|outlet|wallUp)"
+{
+    type            lookup;
+    emissivity      1;
+    absorptivity    1;
+    transmissivity  0;
+}

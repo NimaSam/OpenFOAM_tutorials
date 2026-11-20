@@ -12,11 +12,13 @@ Reference:
 
 \*---------------------------------------------------------------------------*/
 
+species (CH4 O2 H2O CO2 CO H2 N2);
+
 reactions
 {
     methaneReaction0
     {
-        type     irreversibleArrhenius;
+        type     irreversibleArrheniusReaction;
         reaction "CH4^0.5 + 0.5O2^1.25 = CO + 2H2";
         A        4.4e+11;
         beta     0;
@@ -25,7 +27,7 @@ reactions
     
     methaneReaction1
     {
-        type      irreversibleArrhenius;
+        type      irreversibleArrheniusReaction;
         reaction  "CH4 + H2O = CO + 3H2";
         A          3.0e+8;
         beta       0;
@@ -34,7 +36,7 @@ reactions
 
     methaneReaction2
     {
-        type      reversibleArrhenius;
+        type      reversibleArrheniusReaction;
         reaction  "H2^0.25 + 0.5O2^1.5 = H2O";
         A          6.8e+15;
         beta       -1;
@@ -42,7 +44,7 @@ reactions
     }
         methaneReaction3
     {
-        type      reversibleArrhenius;
+        type      reversibleArrheniusReaction;
         reaction  "CO + H2O = CO2 + H2";
         A          2.75e+9;
         beta       0;

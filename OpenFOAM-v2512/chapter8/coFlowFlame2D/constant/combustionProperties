@@ -14,21 +14,13 @@ FoamFile
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-combustionModel  PaSR; //EDC; laminar;
+combustionModel  PaSR;
 
 active  true;
 
 PaSRCoeffs
 {
     Cmix                0.15;
-    turbulentReaction   on;
 }
 
 // ************************************************************************* //
-/*
-combustionModel  EDC;
-
-EDCCoeffs
-{
-    version v2005;
-}

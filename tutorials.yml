@@ -125,6 +125,10 @@ tutorials:
         - reactingFoam serial startup
         - reactingFoam 4-process parallel startup
         - reconstructPar
+        - two-step and four-step mechanisms migrated to foamChemistryReader format
+        - default, two-step, and four-step v2512 dry-runs and two-time-step integration checks (2026-11-13)
+        - five-species thermodynamic fits and limits matched to the installed v2412 counterFlowFlame2D tutorial; positive Cp sampled across those ranges (2026-11-15)
+        - revised thermodynamic data passed a two-time-step reactingFoam v2512 run (2026-11-15)
     legacy_openfoam_9_path: legacy/OpenFOAM-9/chapter8/coFlowFlame2D
 
   - chapter: 9

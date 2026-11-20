@@ -16,7 +16,7 @@ FoamFile
 
 chemistryType
 {
-    solver          ode;    //EulerImplicit
+    solver          ode;
     method          standard;
 }
 
@@ -24,44 +24,12 @@ chemistry           on;
 
 initialChemicalTimeStep 1e-07;
 
-sequentialCoeffs
-{
-    cTauChem        0.001;
-}
-
-EulerImplicitCoeffs
-{
-    cTauChem        0.05;
-    equilibriumRateLimiter off;
-}
-
 odeCoeffs
 {
-    /* solver          SIBS;
-     eps             1e-4;
-     scale           1;*/
      solver          Trapezoid;
      absTol          1e-8;
      relTol          1e-1;
 }
-/*
-13
-(
-Euler
-EulerSI
-RKCK45
-RKDP45
-RKF45
-Rosenbrock12
-Rosenbrock23
-Rosenbrock34
-SIBS
-Trapezoid
-rodas23
-rodas34
-seulex
-)
-*/
 #include "$FOAM_CASE/chemkin/reactions";
 
 // ************************************************************************* //

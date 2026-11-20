@@ -11,11 +11,13 @@ Reference:
 	Symposium (International) on Combustion, 14(1), pp. 987-1003.
 \*---------------------------------------------------------------------------*/
 
+species (O2 H2O CH4 CO2 CO N2);
+
 reactions
 {
     methaneReaction0
     {
-        type     irreversibleArrhenius;
+        type     irreversibleArrheniusReaction;
         reaction "CH4^0.7 + 1.5O2^0.8 = CO + 2H2O";
         A        5.012e+11;
         beta     0;
@@ -24,7 +26,7 @@ reactions
     
     methaneReaction1
     {
-        type      reversibleArrhenius;
+        type      reversibleArrheniusReaction;
         reaction  "CO + 0.5O2^0.25 + H2O^0.5 = CO2 + H2O";
         A         2.239e+12;
         beta      0;
