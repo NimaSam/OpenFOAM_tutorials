@@ -53,9 +53,11 @@ functions
     fieldAverage1
     {
         type            fieldAverage;
-        functionObjectLibs ( "libfieldFunctionObjects.so" );
+        libs            ( "libfieldFunctionObjects.so" );
         enabled         true;
-        outputControl   outputTime;
+        executeControl  timeStep;
+        executeInterval 1;
+        writeControl    writeTime;
 
         fields
         (

@@ -26,7 +26,6 @@ thermoType
 }
 
 
-stoichiometricAirFuelMassRatio stoichiometricAirFuelMassRatio [ 0 0 0 0 0 0 0 ] 15.675;
 
 reactants
 {

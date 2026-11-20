@@ -41,11 +41,7 @@ boundaryField
         type            zeroGradient;
         value           uniform 2e-05;
     }
-    front
-    {
-        type            cyclic;
-    }
-    back
+    "(front|back)"
     {
         type            cyclic;
     }

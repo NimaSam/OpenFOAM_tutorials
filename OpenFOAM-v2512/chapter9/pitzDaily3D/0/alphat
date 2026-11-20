@@ -40,11 +40,7 @@ boundaryField
         //	hs              h;
         value           uniform 0;
     }
-    front
-    {
-        type            cyclic;
-    }
-    back
+    "(front|back)"
     {
         type            cyclic;
     }

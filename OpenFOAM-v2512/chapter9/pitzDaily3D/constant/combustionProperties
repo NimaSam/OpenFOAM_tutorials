@@ -18,7 +18,7 @@ laminarFlameSpeedCorrelation Gulders;   //RaviPetersen; GuldersEGR; constant;
 
 fuel            Propane;
 
-Su              Su [0 1 -1 0 0 0 0] 0.135;
+Su              Su [0 1 -1 0 0 0 0] 0.132;
 
 SuModel         transport;
 

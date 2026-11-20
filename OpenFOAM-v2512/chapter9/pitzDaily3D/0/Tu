@@ -40,11 +40,7 @@ boundaryField
         type            fixedValue;
         value           uniform 570;
     }
-    front
-    {
-        type            cyclic;
-    }
-    back
+    "(front|back)"
     {
         type            cyclic;
     }

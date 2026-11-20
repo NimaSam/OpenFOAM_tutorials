@@ -38,11 +38,7 @@ boundaryField
     {
         type            zeroGradient;
     }
-    front
-    {
-        type            cyclic;
-    }
-    back
+    "(front|back)"
     {
         type            cyclic;
     }
