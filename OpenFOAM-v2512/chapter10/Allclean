@@ -15,7 +15,7 @@ rm -rf 0 constant/polyMesh
 rm -f *.msh
 
 cd ../
-rm -rf Mesh*
+rm -rf Mesh
 
 
 # ----------------------------------------------------------------- end-of-file

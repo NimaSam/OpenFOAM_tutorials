@@ -158,7 +158,7 @@ tutorials:
     case: cityBlocks
     solver: simpleFoam
     canonical_path: OpenFOAM-v2512/chapter10
-    run: ./Allrun
+    run: ./Allrun (requires Mesh-ch10-outerBoundary-v1.tar.gz; see Chapter 10)
     clean: ./Allclean
     dependencies: []
     legacy_openfoam_9_path: legacy/OpenFOAM-9/chapter10

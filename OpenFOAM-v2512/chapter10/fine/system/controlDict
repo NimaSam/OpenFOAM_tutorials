@@ -31,7 +31,7 @@ writeControl    timeStep;
 
 writeInterval   100;
 
-purgeWrite      5;
+purgeWrite      1;
 
 writeFormat     ascii;
 

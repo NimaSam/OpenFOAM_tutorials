@@ -1,15 +1,23 @@
 #!/bin/sh
+cd "$(dirname "$0")" || exit 1
+
 # Source tutorial run functions
 . $WM_PROJECT_DIR/bin/tools/RunFunctions
 
 clear
 
-#copy and place the mesh file in directories
-echo copy files ...
-wget http://nimasamkhaniani.ir/wp-content/uploads/2021/04/Mesh.tar.gz
-tar -xzf Mesh.tar.gz
-cp Mesh/buildingComplexCoarse.msh coarse
-cp Mesh/buildingComplexFine.msh  fine
+# Use the revised meshes, which already define outerBoundary.
+mesh_archive=Mesh-ch10-outerBoundary-v1.tar.gz
+if [ ! -f "$mesh_archive" ]; then
+    mesh_archive="../../../book/$mesh_archive"
+fi
+if [ ! -f "$mesh_archive" ]; then
+    printf '%s\n' 'Place Mesh-ch10-outerBoundary-v1.tar.gz beside Allrun.' >&2
+    exit 1
+fi
+tar -xzf "$mesh_archive" Mesh/buildingComplexCoarse.msh Mesh/buildingComplexFine.msh || exit 1
+cp Mesh/buildingComplexCoarse.msh coarse || exit 1
+cp Mesh/buildingComplexFine.msh fine || exit 1
 
 #run the simulation in coarse grid
 cd coarse
